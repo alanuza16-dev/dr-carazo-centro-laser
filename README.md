@@ -1,6 +1,6 @@
 # Dr. Luis Diego Carazo
 
-Sitio médico estático servido por Cloudflare Workers. La agenda real vive en Huli y Sofi conversa con pacientes desde un único chat.
+Sitio médico servido por Vercel. La agenda real vive en Huli y Sofi conversa con pacientes desde un único chat.
 
 ## Flujo productivo
 
@@ -14,15 +14,13 @@ Sitio médico estático servido por Cloudflare Workers. La agenda real vive en H
 
 ## Variables y secretos
 
-Crear `.dev.vars` localmente o cargar secretos en Cloudflare con `wrangler secret put`. No commitear valores reales.
+En Vercel, configurar estas variables solo para Production. No incluirlas en Preview: ese ambiente no debe crear expedientes ni citas reales. No commitear valores reales.
 
-```bash
-npx.cmd wrangler secret put HULI_API_KEY
-npx.cmd wrangler secret put HULI_ORGANIZATION_ID
-npx.cmd wrangler secret put HULI_DOCTOR_ID
-npx.cmd wrangler secret put OPENAI_API_KEY
-npx.cmd wrangler secret put DIAGNOSTICS_TOKEN
-```
+- `HULI_API_KEY`: secreto de la API de Huli.
+- `HULI_ORGANIZATION_ID`: organización autorizada.
+- `HULI_DOCTOR_ID`: doctor autorizado.
+- `OPENAI_API_KEY`: opcional; sin ella Sofi responde con contenido aprobado y no consume tokens. La clave compartida anteriormente en un chat debe rotarse antes de volver a usarla.
+- `DIAGNOSTICS_TOKEN`: opcional; no activar diagnósticos en producción salvo una revisión puntual.
 
 Variables no sensibles recomendadas:
 
@@ -45,20 +43,13 @@ La respuesta nunca debe mostrar el API key, JWT ni cédula completa.
 ## Desarrollo
 
 ```bash
-npx.cmd wrangler dev
-```
-
-Validación rápida:
-
-```bash
+node scripts/build-vercel.mjs
 node --check app.js
 node --check worker.js
 node --check functions/api/appointment-chat.js
-npx.cmd wrangler deploy --dry-run
+node --test tests/appointment-chat.test.mjs tests/vercel-adapter.test.mjs
 ```
 
-## Deploy
+## Deploy en Vercel
 
-```bash
-npx.cmd wrangler deploy --keep-vars
-```
+`vercel.json` genera `dist/` con los archivos públicos y `api/appointment-chat.js` ejecuta Sofi como Vercel Function. El proyecto se conecta a `alanuza16-dev/dr-carazo-centro-laser`, con `main` como rama productiva, y se asigna a `doctorcarazo.com`. Cloudflare se conserva temporalmente para rollback, pero el dominio nuevo no depende de su Worker.
