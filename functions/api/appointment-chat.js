@@ -57,7 +57,7 @@ const EXTENDED_CLINICAL_PATTERNS = [
 const KNOWLEDGE_BASE = [
   {
     topic: "IncontiLase FOTONA",
-    keywords: ["incontilase", "incontinencia", "orina", "tos", "risa", "ejercicio", "laser vaginal", "láser vaginal"],
+    keywords: ["incontilase", "incontinencia", "orina", "tos", "risa", "ejercicio", "laser vaginal"],
     answer: "LASER FOTONA INCONTILASE© se presenta como un tratamiento para mujeres con incontinencia urinaria de esfuerzo, especialmente pérdidas al toser, reír, saltar o hacer ejercicio. La página aprobada indica que se aplica con protocolos médicos rigurosos, estimula la regeneración natural del tejido vaginal y uretral, y menciona 3 sesiones de 20 minutos. La indicación real debe confirmarla el doctor en consulta."
   },
   {
@@ -73,7 +73,7 @@ const KNOWLEDGE_BASE = [
   {
     topic: "Displasia de cérvix",
     keywords: ["displasia", "cervix", "cérvix", "cuello uterino", "vph", "papiloma", "lesion", "lesión"],
-    answer: "La displasia del cuello uterino, también llamada lesión de bajo grado del cérvix, se describe como una lesión provocada por VPH que puede evolucionar. La página aprobada presenta vaporización con láser como una opción de una sola sesión en casos seleccionados. Antes de cualquier procedimiento se requiere diagnóstico y criterio del especialista."
+    answer: "La displasia del cuello uterino, también llamada lesión de bajo grado del cérvix, se describe como una lesión provocada por VPH que puede evolucionar. La página aprobada presenta vaporización con laser como una opción de una sola sesión en casos seleccionados. Antes de cualquier procedimiento se requiere diagnóstico y criterio del especialista."
   },
   {
     topic: "Infografías",

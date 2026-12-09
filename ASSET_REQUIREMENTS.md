@@ -4,7 +4,7 @@
 
 - Hero médico: usar una foto luminosa de consulta o clínica, no una imagen oscura o genérica.
 - Foto profesional del doctor: `assets/dr-luis-diego-carazo.jpg`.
-- Equipo láser FOTONA/IncontiLase: `assets/incontilase-fotona-system.jpg`.
+- Equipo laser FOTONA/IncontiLase: `assets/incontilase-fotona-system.jpg`.
 - Avatar Sofi: `assets/sofi-chat-avatar.svg`.
 
 ## Reglas

@@ -16,7 +16,7 @@ const NEEDS = {
     title: "IncontiLase FOTONA",
     copy: "Información para mujeres con pérdidas de orina al toser, reír, saltar o hacer ejercicio.",
     image: "assets/incontilase-fotona-system.jpg",
-    alt: "Equipo Fotona utilizado para procedimientos ginecológicos láser",
+    alt: "Equipo Fotona utilizado para procedimientos ginecológicos laser",
     visualClass: "need-visual-orina",
     visualTitle: "IncontiLase",
     visualMeta: "Pérdidas al esfuerzo",
@@ -56,7 +56,7 @@ const NEEDS = {
   procedimientos: {
     count: "04",
     title: "Procedimientos ginecológicos",
-    copy: "Labioplastía y tratamiento láser de displasia de cérvix como procedimientos que requieren indicación clínica.",
+    copy: "Labioplastía y tratamiento laser de displasia de cérvix como procedimientos que requieren indicación clínica.",
     image: "assets/incontilase-fotona-system.jpg",
     alt: "Equipo Fotona usado como referencia tecnológica para procedimientos ginecológicos",
     visualClass: "need-visual-procedimientos",
@@ -124,7 +124,7 @@ function ensureMobileMenuStructure() {
           <div>
             <span class="brand-mark">LC</span>
             <strong>Dr. Carazo</strong>
-            <small>Agenda y ginecología láser</small>
+            <small>Agenda y ginecología laser</small>
           </div>
           <button class="mobile-menu-close" type="button" data-close-menu aria-label="Cerrar menú">
             <span aria-hidden="true"></span>
@@ -139,7 +139,7 @@ function ensureMobileMenuStructure() {
         <div class="mobile-menu-links">
           ${mobileMenuLink("index.html", "01", "Inicio", "Vista principal")}
           ${mobileMenuLink("ginecologia.html", "02", "Tratamientos", "Servicios ginecológicos")}
-          ${mobileMenuLink("ginecologia.html#incontilase", "03", "Tecnología Fotona", "IncontiLase y láser")}
+          ${mobileMenuLink("ginecologia.html#incontilase", "03", "Tecnología Fotona", "IncontiLase y laser")}
           ${mobileMenuLink("index.html#necesidades", "04", "Orientación", "Buscar por necesidad")}
           ${mobileMenuLink("faq.html", "05", "FAQ", "Preguntas frecuentes")}
           ${mobileMenuLink("articulos.html", "06", "Artículos", "Lecturas aprobadas")}
