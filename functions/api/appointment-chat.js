@@ -196,12 +196,13 @@ async function lookupAppointments(body, env) {
   const patients = await searchHuliPatients(env, token, query);
   if (!patients.length) return json({ reply: "No encontré un expediente con esos datos. Puedes revisar la cédula o agendar una valoración." });
   const contact = String(body.contact || "").trim().toLowerCase();
-  if (!contact || !(await findVerifiedPatient(env, token, patients, contact, contact))) {
+  const verifiedPatient = contact ? await findVerifiedPatient(env, token, patients, contact, contact) : null;
+  if (!verifiedPatient) {
     return json({ reply: "No pude verificar el contacto asociado a esa cédula. Usa el correo o teléfono registrado, o consulta directamente en Huli." }, 403);
   }
-  const lookup = await getHuliAppointments(env, token, patients);
+  const lookup = await getHuliAppointments(env, token, [verifiedPatient]);
   const appointments = lookup.appointments.map(normalizeHuliAppointment).filter(Boolean);
-  return json({ reply: buildDeterministicAppointmentReply(patients, appointments) });
+  return json({ reply: buildDeterministicAppointmentReply([verifiedPatient], appointments) });
 }
 
 async function listAvailability(body, env) {

@@ -143,6 +143,28 @@ test("verified contact receives appointment details without OpenAI", async () =>
   } finally { globalThis.fetch = oldFetch; }
 });
 
+test("appointment lookup reads only the contact-verified patient file", async () => {
+  const oldFetch = globalThis.fetch;
+  const otherPatient = { id: "78", personalData: { firstName: "Otra", lastName: "Persona", patientIds: [{ idNumber: "123456789" }] }, contact: { email: "otra@example.com" } };
+  const appointmentReads = [];
+  globalThis.fetch = async (url) => {
+    const path = String(url);
+    if (path.endsWith("/authorization/token")) return reply({ data: { jwt: "jwt" } });
+    if (path.includes("/patient-file?")) return reply({ patientFiles: [patient, otherPatient] });
+    if (path.includes("/appointment/patient/")) {
+      appointmentReads.push(path);
+      return reply({ appointments: [] });
+    }
+    throw new Error(`unexpected request ${path}`);
+  };
+  try {
+    const result = await post({ action: "lookup", cedula: "123456789", contact: "ana@example.com" });
+    assert.equal(result.status, 200);
+    assert.equal(appointmentReads.length, 1);
+    assert.match(appointmentReads[0], /\/patient\/77\?/);
+  } finally { globalThis.fetch = oldFetch; }
+});
+
 test("long approved answer caps OpenAI output and excludes storage", async () => {
   const oldFetch = globalThis.fetch;
   let call;
