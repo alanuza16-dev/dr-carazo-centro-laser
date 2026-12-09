@@ -145,7 +145,7 @@ function ensureMobileMenuStructure() {
           ${mobileMenuLink("articulos.html", "06", "Artículos", "Lecturas aprobadas")}
         </div>
         <div class="mobile-menu-secondary">
-          <a href="https://jennydelgadoestetica.com/" data-close-menu>Centro LASER de Estética</a>
+          <a href="https://jennydelgadocentroesteticalaser.adminlanzah.workers.dev/" data-close-menu>Centro LASER de Estética</a>
           <a href="https://widgets.hulilabs.com/es/doctor/calendars?wid=dc0&did=542" data-close-menu>Agendar cita</a>
         </div>
       </div>
