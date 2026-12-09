@@ -487,7 +487,7 @@ async function processChatMessage(value) {
     }
     return;
   }
-  if (/(agendar|reservar|disponibilidad|horarios|espacios|sacar una cita|nueva cita)/.test(message)) {
+  if (chatFlow.step === "idle" && /(agendar|reservar|disponibilidad|horarios|espacios|sacar una cita|nueva cita)/.test(message)) {
     await startChatBooking(value);
     return;
   }
